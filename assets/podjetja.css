@@ -1847,11 +1847,8 @@
   }
 
   .b2b-footer-top {
-    grid-template-columns: 1.3fr 0.8fr 0.9fr;
-  }
-
-  .b2b-footer-top > div:last-child {
-    display: none;
+    grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr;
+    gap: 24px;
   }
 }
 
@@ -1963,10 +1960,6 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .b2b-footer-top > div:last-child {
-    display: block;
-  }
-
   .b2b-thinkers {
     grid-template-columns: 1fr 1fr;
   }
@@ -1991,8 +1984,10 @@
   }
 
   .b2b-trust {
-    gap: 8px 15px;
-    font-size: 7px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+    font-size: 8px;
   }
 
   .b2b-sticker {
