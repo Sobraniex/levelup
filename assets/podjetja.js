@@ -102,9 +102,9 @@
     const href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(preparedSubject)}&body=${encodeURIComponent(preparedBody)}`;
 
     if (mailtoLink) mailtoLink.href = href;
-    if (successTitle) successTitle.innerHTML = "Hvala. <em>Zdaj ga le pošlji.</em>";
+    if (successTitle) successTitle.innerHTML = "Hvala. <em>Zdaj ga le pošljite.</em>";
     if (successText) {
-      successText.textContent = `Odpri svojo e-poštno aplikacijo in pritisni »Pošlji«. Če se ne odpre, kopiraj besedilo in ga pošlji na ${CONFIG.email}.`;
+      successText.textContent = `Odprite svojo e-poštno aplikacijo in pritisnite »Pošlji«. Če se ne odpre, kopirajte besedilo in ga pošljite na ${CONFIG.email}.`;
     }
     if (mailtoLink) mailtoLink.hidden = false;
     if (copyButton) copyButton.hidden = false;
@@ -164,11 +164,11 @@
         }
         prepareMailto(data);
         if (successTitle) {
-          successTitle.innerHTML = "Skoraj. <em>Pošlji prek e-pošte.</em>";
+          successTitle.innerHTML = "Skoraj. <em>Pošljite prek e-pošte.</em>";
         }
         if (successText) {
           successText.textContent =
-            "Spletno pošiljanje ni uspelo. Pripravili smo e-pošto z vprašanjem — odpri jo in pritisni »Pošlji«.";
+            "Spletno pošiljanje ni uspelo. Pripravili smo e-pošto z vprašanjem — odprite jo in pritisnite »Pošlji«.";
         }
       }
       return;
@@ -181,7 +181,7 @@
     const text = `Za: ${CONFIG.email}\nZadeva: ${preparedSubject}\n\n${preparedBody}`;
     try {
       await navigator.clipboard.writeText(text);
-      if (copyStatus) copyStatus.textContent = "Kopirano. Prilepi v e-pošto in pošlji.";
+      if (copyStatus) copyStatus.textContent = "Kopirano. Prilepite v e-pošto in pošljite.";
     } catch (error) {
       const area = document.createElement("textarea");
       area.value = text;
@@ -191,7 +191,7 @@
       area.select();
       try {
         document.execCommand("copy");
-        if (copyStatus) copyStatus.textContent = "Kopirano. Prilepi v e-pošto in pošlji.";
+        if (copyStatus) copyStatus.textContent = "Kopirano. Prilepite v e-pošto in pošljite.";
       } catch (fallbackError) {
         if (copyStatus) copyStatus.textContent = "Kopiranje ni uspelo; besedilo je v e-pošti.";
       }
@@ -207,7 +207,7 @@
     if (submit) {
       submit.disabled = false;
       submit.innerHTML =
-        'Pošlji povpraševanje <span class="arr" aria-hidden="true">↗</span>';
+        'Pošljite povpraševanje <span class="arr" aria-hidden="true">↗</span>';
     }
     if (copyStatus) copyStatus.textContent = "";
     $("#b2b-company")?.focus({ preventScroll: true });

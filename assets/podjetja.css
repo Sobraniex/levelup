@@ -232,6 +232,7 @@
   font-weight: 400;
 }
 
+
 .b2b-hero-lead {
   max-width: 54ch;
   margin: 0 0 30px;
@@ -484,7 +485,7 @@
   margin: 12px 0 0;
   color: var(--b2b-muted);
   font-family: var(--b2b-mono);
-  font-size: 6.5px;
+  font-size: 9px;
   letter-spacing: 0.03em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -759,7 +760,7 @@
   margin: 26px 0 0;
   color: var(--b2b-muted);
   font-family: var(--b2b-mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.03em;
   line-height: 1.7;
 }
@@ -814,7 +815,7 @@
   padding-top: 14px;
   border-top: 1px solid rgba(21, 26, 21, 0.25);
   font-family: var(--b2b-mono);
-  font-size: 7.5px;
+  font-size: 10px;
   line-height: 1.65;
 }
 
@@ -1207,7 +1208,7 @@
   font-weight: 400;
 }
 
-.b2b-hiring p {
+.b2b-hiring-copy > p {
   max-width: 48ch;
   color: var(--b2b-bone);
   font-size: 13.5px;
@@ -1274,6 +1275,18 @@
   line-height: 1.3;
 }
 
+.b2b-hiring-quote span {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--b2b-lime);
+  font-family: var(--b2b-mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
 /* ---------- Philosophy ---------- */
 
 .b2b-philosophy {
@@ -1290,7 +1303,7 @@
 
 .b2b-thinkers {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1px;
   border: 1px solid var(--b2b-line-dark);
   background: var(--b2b-line-dark);
@@ -1347,12 +1360,23 @@
   line-height: 1.1;
 }
 
+.b2b-philosophy-bottom blockquote footer {
+  margin-top: 14px;
+  color: var(--b2b-muted-light);
+  font-family: var(--b2b-mono);
+  font-size: 8.5px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
 .b2b-philosophy-bottom p {
   max-width: 34ch;
   margin: 0;
   color: var(--b2b-muted-light);
   font-family: var(--b2b-mono);
-  font-size: 7.5px;
+  font-size: 9.5px;
   letter-spacing: 0.03em;
   line-height: 1.7;
 }
@@ -1405,7 +1429,7 @@
   border-left: 2px solid var(--b2b-copper);
   color: var(--b2b-muted);
   font-family: var(--b2b-mono);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.02em;
   line-height: 1.7;
 }
@@ -1570,7 +1594,7 @@
   margin: 0;
   color: var(--b2b-muted);
   font-family: var(--b2b-mono);
-  font-size: 7.5px;
+  font-size: 9.5px;
   line-height: 1.6;
 }
 
@@ -1670,7 +1694,7 @@
   margin: 12px 0 0;
   color: var(--b2b-muted);
   font-family: var(--b2b-mono);
-  font-size: 7.5px;
+  font-size: 9.5px;
   letter-spacing: 0.02em;
   line-height: 1.6;
 }
@@ -1806,7 +1830,7 @@
   padding-top: 20px;
   color: var(--b2b-muted-light);
   font-family: var(--b2b-mono);
-  font-size: 7.5px;
+  font-size: 9px;
   letter-spacing: 0.03em;
   line-height: 1.7;
   text-transform: uppercase;
@@ -1837,15 +1861,6 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1160px) {
-  .b2b-thinkers {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .b2b-thinkers article:nth-child(4),
-  .b2b-thinkers article:nth-child(5) {
-    min-height: 170px;
-  }
-
   .b2b-footer-top {
     grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr;
     gap: 24px;
