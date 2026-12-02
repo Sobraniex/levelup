@@ -1,0 +1,424 @@
+/* ============================================================
+   TRIADA PORTRAIT — payment confirmation
+   ============================================================ */
+
+.receipt-main {
+  padding: clamp(34px, 6vw, 72px) 0 clamp(72px, 9vw, 120px);
+}
+
+.receipt-view {
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.receipt-head {
+  max-width: 780px;
+  margin-bottom: clamp(32px, 4.5vw, 52px);
+}
+
+.receipt-head h1 {
+  max-width: 13ch;
+  margin-bottom: 16px;
+  font-size: clamp(2.7rem, 5.6vw, 5rem);
+  line-height: 0.94;
+}
+
+.receipt-head h1 em {
+  color: var(--orange);
+}
+
+.receipt-sub {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.receipt-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: clamp(24px, 4vw, 46px);
+  align-items: start;
+}
+
+.receipt-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 3.4vw, 36px);
+  border: 1px solid var(--ink);
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 12px 14px 0 rgba(22, 21, 15, 0.08);
+}
+
+.receipt-card::after {
+  content: "✳";
+  position: absolute;
+  right: -40px;
+  bottom: -86px;
+  color: var(--lime);
+  font-family: var(--serif);
+  font-size: 300px;
+  line-height: 1;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.receipt-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line-dark);
+  color: var(--muted-dark);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.receipt-top span:last-child {
+  color: var(--lime);
+}
+
+.receipt-check {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  margin: 24px 0;
+  border: 1px solid var(--lime);
+  border-radius: 50%;
+  background: rgba(221, 242, 90, 0.08);
+  color: var(--lime);
+  font-family: var(--sans);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.receipt-amount {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5vw, 4.1rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+}
+
+.receipt-amount small {
+  color: var(--muted-dark);
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.receipt-meta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0;
+  margin: 0 0 22px;
+  padding: 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.receipt-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.receipt-meta dt,
+.receipt-meta dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.receipt-meta dt {
+  color: var(--muted-dark);
+}
+
+.receipt-meta dd {
+  max-width: 65%;
+  color: var(--paper);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receipt-note {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 20px;
+  color: var(--muted-dark);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.receipt-print {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+  justify-content: space-between;
+}
+
+.receipt-print:hover {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.receipt-side {
+  padding-top: 8px;
+}
+
+.receipt-side h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  letter-spacing: -0.03em;
+}
+
+.receipt-steps {
+  display: grid;
+  gap: 0;
+  margin: 0 0 26px;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.receipt-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.receipt-steps > li > span {
+  padding-top: 2px;
+  color: var(--orange-ink);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.receipt-steps strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.receipt-steps p {
+  max-width: 47ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.send-area {
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper-card);
+}
+
+.send-status {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  line-height: 1.65;
+}
+
+.send-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.send-actions .btn {
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 11.5px;
+}
+
+.send-actions .copy-btn {
+  min-height: 42px;
+}
+
+.send-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  line-height: 1.65;
+}
+
+.receipt-contact {
+  max-width: 48ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.7;
+}
+
+.receipt-contact a {
+  color: var(--ink);
+  border-bottom: 1px solid currentColor;
+}
+
+.receipt-error {
+  max-width: 680px;
+  padding: clamp(28px, 5vw, 54px);
+  border: 1px solid var(--ink);
+  border-radius: 22px;
+  background: var(--paper-card);
+  box-shadow: 10px 12px 0 rgba(22, 21, 15, 0.07);
+}
+
+.receipt-error h2 {
+  max-width: 12ch;
+  margin-bottom: 16px;
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+  margin-top: 26px;
+}
+
+.error-fine {
+  max-width: 58ch;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.7;
+}
+
+.receipt-page .portrait-footer {
+  padding: 28px 0 34px;
+}
+
+@media (max-width: 900px) {
+  .receipt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt-card {
+    max-width: 560px;
+  }
+
+  .receipt-side {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 600px) {
+  .receipt-head h1 {
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
+  }
+
+  .receipt-card {
+    padding: 22px;
+  }
+
+  .receipt-check {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+  }
+
+  .receipt-amount {
+    font-size: 3rem;
+  }
+
+  .receipt-meta div {
+    align-items: flex-start;
+  }
+
+  .receipt-meta dd {
+    max-width: 60%;
+  }
+}
+
+@media print {
+  .site-head,
+  .portrait-footer,
+  .send-area,
+  .receipt-print,
+  .demo-badge,
+  .skip-link,
+  .grain {
+    display: none !important;
+  }
+
+  .receipt-main {
+    padding: 0;
+  }
+
+  .receipt-view {
+    max-width: none;
+  }
+
+  .receipt-head {
+    margin-bottom: 24px;
+  }
+
+  .receipt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .receipt-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .receipt-side h2 {
+    margin-top: 24px;
+  }
+
+  .receipt-steps {
+    break-inside: avoid;
+  }
+
+  .receipt-error {
+    box-shadow: none;
+  }
+
+  body {
+    background: #fff;
+  }
+}

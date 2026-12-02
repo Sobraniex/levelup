@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plačilo prejeto — TRIADA Portret — LEVELUP</title>
+  <meta name="description" content="Potrditev plačila za TRIADA Portret. Tvoji odgovori so shranjeni in pripravljeni na pregled.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f2eee4">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/portret.css">
+  <link rel="stylesheet" href="assets/placilo.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="portrait-page receipt-page">
+  <a class="skip-link" href="#main">Preskoči na vsebino</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head portrait-head">
+    <div class="shell nav-row">
+      <a class="brand" href="index.html" aria-label="LEVELUP — domov">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/>
+        </svg>
+        <span>LEVELUP<sup>™</sup></span>
+      </a>
+      <div class="portrait-head-actions">
+        <span class="demo-badge" id="demo-badge" hidden>Demo</span>
+        <a class="link-arrow portrait-back" href="index.html">Nazaj na stran <span aria-hidden="true">↘</span></a>
+      </div>
+    </div>
+  </header>
+
+  <noscript><div class="shell"><p class="noscript-note">Za to stran potrebuješ JavaScript. Piši nam na <a href="mailto:kontakt@levelup.si">kontakt@levelup.si</a> in dogovorimo se za ročni postopek.</p></div></noscript>
+
+  <main id="main" class="receipt-main">
+    <div class="shell">
+
+      <section class="receipt-view" id="receipt-view" aria-labelledby="receipt-title" hidden>
+        <div class="receipt-head">
+          <p class="kicker"><span class="star" aria-hidden="true">✳</span> TRIADA PORTRAIT · POTRDITEV</p>
+          <h1 id="receipt-title" tabindex="-1">Plačilo prejeto. <em>Tvoja zgodba je shranjena.</em></h1>
+          <p class="receipt-sub" id="receipt-sub">Hvala za zaupanje. Odgovore smo prejeli in jih bomo ročno pregledali. Portret prejmeš v 72 urah.</p>
+        </div>
+
+        <div class="receipt-grid">
+          <article class="receipt-card" aria-label="Potrdilo o plačilu">
+            <div class="receipt-top">
+              <span>Potrdilo o plačilu</span>
+              <span id="receipt-status">Plačilo prejeto</span>
+            </div>
+            <div class="receipt-check" aria-hidden="true">✓</div>
+            <p class="receipt-amount"><span class="js-price">49 €</span><small>enkratno · TRIADA Portret</small></p>
+            <dl class="receipt-meta">
+              <div><dt>Naročilo</dt><dd id="receipt-order">—</dd></div>
+              <div><dt>Datum</dt><dd id="receipt-date">—</dd></div>
+              <div><dt>E-pošta</dt><dd id="receipt-email">—</dd></div>
+              <div><dt>Odgovori</dt><dd id="receipt-count">—</dd></div>
+              <div><dt>Plačilo</dt><dd>Stripe</dd></div>
+            </dl>
+            <p class="receipt-note" id="receipt-note">Shranjeno. Hvala, ker si si vzel/-a čas zase.</p>
+            <button class="btn receipt-print" id="print-btn" type="button">Natisni potrdilo <span class="arr" aria-hidden="true">↗</span></button>
+          </article>
+
+          <aside class="receipt-side">
+            <h2>Kaj zdaj?</h2>
+            <ol class="receipt-steps">
+              <li><span>01</span><div><strong>Pregled</strong><p>Tvoje odgovore ročno preberemo in jih povežemo v portret.</p></div></li>
+              <li><span>02</span><div><strong>Portret</strong><p>V 72 urah prejmeš poročilo na e-pošto, ki si jo navedel/-a.</p></div></li>
+              <li><span>03</span><div><strong>Vprašanja</strong><p>Če kaj ni jasno, odgovoriš na e-pošto. Brez avtomatskih odgovorov.</p></div></li>
+            </ol>
+
+            <div class="send-area" id="send-area">
+              <p class="send-status" id="send-status" aria-live="polite">Pripravljamo tvoje odgovore …</p>
+              <div class="send-actions" id="send-actions"></div>
+              <p class="send-note" id="send-note" hidden></p>
+            </div>
+
+            <p class="receipt-contact">Nekaj ne štima? Piši na <a href="mailto:kontakt@levelup.si">kontakt@levelup.si</a>. Odgovorimo v 48 urah.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="receipt-error" id="error-view" aria-labelledby="error-title" hidden>
+        <p class="kicker"><span class="star" aria-hidden="true">✳</span> TRIADA PORTRAIT · POTRDITEV</p>
+        <h2 id="error-title">Plačila ne moremo potrditi.</h2>
+        <p class="receipt-sub" id="error-text">Manjkajo podatki o plačilu ali pa je bila seja že izbrisana.</p>
+        <div class="error-actions">
+          <a class="btn" href="portret.html">Nazaj na portret <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="link-arrow" href="mailto:kontakt@levelup.si">Piši nam <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="error-fine">Če si plačal/-a in te strani ne vidiš pravilno, nam pošlji e-pošto z datumom in približnim zneskom. Plačilo bomo preverili v Stripe.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer portrait-footer">
+    <div class="shell">
+      <div class="legal-footer">
+        <span><strong>LEVELUP</strong> · Videz. Um. Zgodba.</span>
+        <span><a href="index.html">Domov</a> · <a href="zasebnost.html">Zasebnost</a> · <a href="pogoji.html">Pogoji</a> · <a href="mailto:kontakt@levelup.si">Kontakt</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/config.js" defer></script>
+  <script src="assets/portrait-data.js" defer></script>
+  <script src="assets/placilo.js" defer></script>
+</body>
+</html>
