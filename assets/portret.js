@@ -47,8 +47,10 @@
   const chapterRail = $("#chapter-rail");
   const finishNow = $("#finish-now");
   const questionChapter = $("#question-chapter");
+  const questionCard = $(".question-card");
   const questionTitle = $("#question-title");
   const questionHint = $("#question-hint");
+  const questionPermission = $("#question-permission");
   const answerArea = $("#answer-area");
   const inlineNote = $("#quiz-inline-note");
   const backBtn = $("#back-btn");
@@ -59,6 +61,7 @@
   const reviewSub = $("#review-sub");
   const reviewTimeNote = $("#review-time-note");
   const reviewAnswered = $("#review-answered");
+  const reviewTotal = $("#review-total");
   const reviewChapters = $("#review-chapters");
   const reviewAdvice = $("#review-advice");
   const backToQuestions = $("#back-to-questions");
@@ -318,7 +321,7 @@
       const remaining = Math.max(0, state.deadline - Date.now());
       startBtn.hidden = true;
       resumeBox.hidden = false;
-      resumeText.textContent = `Našli smo tvoj portret: ${answeredCount()} / 30 odgovorov. Do konca pisanja ${formatClock(remaining)}.`;
+      resumeText.textContent = `Našli smo tvoj portret: ${answeredCount()} / ${questions.length} odgovorov. Do konca pisanja ${formatClock(remaining)}.`;
       resumeBtn.textContent = "Nadaljuj";
     } else if (state && (state.status === "review" || state.status === "awaiting-payment")) {
       startBtn.hidden = true;
@@ -402,7 +405,7 @@
   function updateAnsweredDisplays() {
     const count = answeredCount();
     if (answeredEl) answeredEl.textContent = `${count} odgovorjenih`;
-    if (navCount) navCount.textContent = `Odgovorjenih ${count} / 30`;
+    if (navCount) navCount.textContent = `Odgovorjenih ${count} / ${questions.length}`;
     renderChapterRail();
   }
 
@@ -417,6 +420,7 @@
   }
 
   function answerHint(question) {
+    if (question.guidance === false) return "";
     if (question.hint) return question.hint;
     if (question.type === "single") return "Izberi eno. Prva misel je običajno najbolj iskrena.";
     if (question.type === "multi") return "Izberi največ tri.";
@@ -516,13 +520,14 @@
       return;
     }
 
-    const wrapper = el("div", "text-wrap");
+    const wrapper = el("div", question.type === "free" ? "text-wrap free-answer" : "text-wrap");
     const label = el("label", "sr-only", "Tvoj odgovor");
     const fieldId = `answer-${question.id}`;
     label.setAttribute("for", fieldId);
-    const field = question.type === "long" ? el("textarea") : el("input");
+    const isLong = question.type === "long" || question.type === "free";
+    const field = isLong ? el("textarea") : el("input");
     field.id = fieldId;
-    if (question.type !== "long") field.type = "text";
+    if (!isLong) field.type = "text";
     field.placeholder = question.placeholder || "Tvoj odgovor …";
     field.value = typeof existing === "string" ? existing : "";
     field.addEventListener("input", () => {
@@ -546,7 +551,24 @@
 
     questionChapter.textContent = `${chapter.number} / ${chapter.title} — ${chapter.tagline}`;
     questionTitle.textContent = question.title;
-    questionHint.textContent = answerHint(question);
+    const hint = answerHint(question);
+    questionHint.textContent = hint;
+    questionHint.hidden = !hint;
+    if (questionPermission) {
+      if (question.type === "free") {
+        questionPermission.textContent =
+          "To ni performance. Samo tvoj prostor — piši, kar pride. Ni pravil.";
+        questionPermission.hidden = false;
+      } else if (question.type === "long") {
+        questionPermission.textContent =
+          "Ni pravega odgovora. Tudi nedokončan stavek šteje.";
+        questionPermission.hidden = false;
+      } else {
+        questionPermission.hidden = true;
+        questionPermission.textContent = "";
+      }
+    }
+    questionCard?.classList.toggle("is-free", question.type === "free");
     renderAnswer(question);
     updateProgress(bounded);
     updateAnsweredDisplays();
@@ -588,7 +610,8 @@
       : awaiting
         ? "Tvoj portret čaka na plačilo."
         : "Tvoj portret je pripravljen.";
-    reviewSub.textContent = `Odgovoril/a si na ${count} od ${questions.length} vprašanj. ${count < 15 ? "Globlji portret dobiš z več materialom — lahko se vrneš in dopolniš." : "Dovolj materiala za resen portret."}`;
+    reviewSub.textContent = `Odgovoril/a si na ${count} od ${questions.length} vprašanj. Ni bilo pravil — tudi prazna mesta so del slike. ${count < 15 ? "Globlji portret dobiš z več materialom — lahko se vrneš in dopolniš." : "Dovolj materiala za resen portret."}`;
+    if (reviewTotal) reviewTotal.textContent = String(questions.length);
     reviewTimeNote.hidden = !timeExpired;
     if (timeExpired) {
       reviewTimeNote.textContent =
@@ -598,8 +621,12 @@
     reviewAnswered.textContent = String(count);
     reviewChapters.innerHTML = "";
     chapters.forEach((chapter) => {
+      const total = questions.filter((question) => question.chapter === chapter.id).length;
       const row = el("div");
-      row.append(el("span", "", `${chapter.number} / ${chapter.title}`), el("b", "", `${chapterCount(chapter.id)} / 5`));
+      row.append(
+        el("span", "", `${chapter.number} / ${chapter.title}`),
+        el("b", "", `${chapterCount(chapter.id)} / ${total}`)
+      );
       reviewChapters.appendChild(row);
     });
 

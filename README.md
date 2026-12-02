@@ -1,6 +1,6 @@
 # LEVELUP — TRIADA Portret
 
-Statična spletna stran LEVELUP s 30-vprašalnim TRIADA Portretom.
+Statična spletna stran LEVELUP s portretom z 30+ vprašanji: telo, um, senca, odnosi, kultura, pot in glas. Vključuje daljše proste zapise in dve strani brez vprašanj.
 
 **Live:** https://sobraniex.github.io/levelup/
 

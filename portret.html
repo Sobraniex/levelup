@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TRIADA Portret — 30 vprašanj, 30 minut — LEVELUP</title>
-  <meta name="description" content="Trideset vprašanj o telesu, umu, senci, odnosih, kulturi in poti. Trideset minut. Tvoj portret, ki ga po zaključku plačaš in prejmeš v 72 urah.">
+  <title>TRIADA Portret — 30+ vprašanj, 30 minut — LEVELUP</title>
+  <meta name="description" content="Več kot trideset vprašanj o telesu, umu, senci, odnosih, kulturi, poti in glasu. Trideset minut za izražanje — brez pravil. Tvoj portret, ki ga po zaključku plačaš in prejmeš v 72 urah.">
   <meta name="theme-color" content="#f2eee4">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://sobraniex.github.io/levelup/portret.html">
@@ -42,8 +42,9 @@
         <div class="intro-grid">
           <div class="intro-copy">
             <p class="kicker"><span class="star" aria-hidden="true">✳</span> TRIADA PORTRAIT · <span class="js-price">49 €</span></p>
-            <h1 id="portrait-title">30 vprašanj.<br><em>30 minut.</em><br>Ena poštena slika.</h1>
-            <p class="lead">Telo, um, senca, odnosi, kultura in pot. To ni test s pravimi odgovori — je portret. Odgovarjaš lahko hitro ali globoko, meja je 30 minut.</p>
+            <h1 id="portrait-title">30+ vprašanj.<br><em>30 minut.</em><br>Ena poštena slika.</h1>
+            <p class="lead">Telo, um, senca, odnosi, kultura, pot in glas. To ni test s pravimi odgovori — je portret. Odgovarjaš lahko hitro ali globoko, meja je 30 minut.</p>
+            <p class="intro-permission">Ni pravil. Ni pravega odgovora. To ni test in ni nastop — je prostor, da se izraziš. Lahko pišeš v celih stavkih, v drobcih, v eni besedi. Lahko preskočiš. Kar napišeš, ostane tvoje.</p>
             <div class="intro-actions">
               <button class="btn" id="start-btn" type="button">Začni portret <span class="arr" aria-hidden="true">↗</span></button>
               <a class="link-arrow" href="#kako-deluje">Kako deluje <span aria-hidden="true">↘</span></a>
@@ -57,7 +58,7 @@
               <span>Portrait / 001</span>
               <span class="js-price">49 €</span>
             </div>
-            <p class="intro-card-title" id="intro-card-title">Šest poglavij. En človek.</p>
+            <p class="intro-card-title" id="intro-card-title">Sedem poglavij. En človek.</p>
             <ol class="intro-chapters">
               <li><span>01</span>Telo</li>
               <li><span>02</span>Um</li>
@@ -65,11 +66,13 @@
               <li><span>04</span>Odnosi</li>
               <li><span>05</span>Kultura</li>
               <li><span>06</span>Pot</li>
+              <li><span>07</span>Glas</li>
             </ol>
             <div class="intro-facts">
-              <span>30 vprašanj</span>
-              <span>6 poglavij</span>
+              <span>30+ vprašanj</span>
+              <span>7 poglavij</span>
               <span>30 min</span>
+              <span>brez pravil</span>
             </div>
 
             <div class="resume-box" id="resume-box" hidden>
@@ -86,7 +89,7 @@
           <article class="intro-step">
             <span class="step-number">01</span>
             <h2>Odgovori</h2>
-            <p>30 vprašanj. Izbiraj hitro ali piši globoko. Vse je neobvezno — tudi molk je odgovor.</p>
+            <p>30+ vprašanj. Izbiraj hitro ali piši globoko. Vse je neobvezno — tudi molk je odgovor.</p>
           </article>
           <article class="intro-step">
             <span class="step-number">02</span>
@@ -114,11 +117,11 @@
             <div class="quiz-timer" id="timer" role="timer" aria-label="Preostali čas">30:00</div>
           </div>
           <div class="quiz-progress-wrap">
-            <div class="quiz-progress" id="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="1" aria-label="Napredek po vprašanjih">
+            <div class="quiz-progress" id="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="38" aria-valuenow="1" aria-label="Napredek po vprašanjih">
               <i id="quiz-progress-bar"></i>
             </div>
             <div class="quiz-progress-meta">
-              <span id="quiz-position">01 / 30</span>
+              <span id="quiz-position">01 / 38</span>
               <span id="quiz-answered">0 odgovorjenih</span>
             </div>
           </div>
@@ -135,6 +138,7 @@
             <p class="question-chapter" id="question-chapter"></p>
             <h2 class="question-title" id="question-title" tabindex="-1"></h2>
             <p class="question-hint" id="question-hint"></p>
+            <p class="permission-note" id="question-permission" hidden></p>
             <div class="answer-area" id="answer-area"></div>
             <p class="quiz-inline-note" id="quiz-inline-note" aria-live="polite"></p>
             <div class="quiz-nav">
@@ -159,7 +163,7 @@
           <div class="review-summary">
             <div class="review-count">
               <span id="review-answered">0</span>
-              <small>/ 30 odgovorov</small>
+              <small>/ <span id="review-total">38</span> odgovorov</small>
             </div>
             <div class="review-chapters" id="review-chapters"></div>
             <p class="review-advice" id="review-advice"></p>

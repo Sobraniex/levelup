@@ -39,6 +39,12 @@ window.LEVELUP_PORTRAIT = (() => {
       number: "06",
       title: "Pot",
       tagline: "Kam greš, ko ne veš, kam."
+    },
+    {
+      id: "glas",
+      number: "07",
+      title: "Glas",
+      tagline: "Kako zveni, ko si samo ti."
     }
   ];
 
@@ -304,6 +310,70 @@ window.LEVELUP_PORTRAIT = (() => {
       type: "long",
       title: "Kaj moraš slišati od nas, da boš vedel, da smo te res videli?",
       placeholder: "Zadnja stvar. Najbolj iskrena."
+    },
+    {
+      id: "q31",
+      chapter: "glas",
+      type: "long",
+      title: "Kako bi se opisal nekomu, ki te nikoli ni srečal?",
+      hint: "Lahko začneš s tremi besedami, ki jih ljudje ne bi pričakovali. Ni treba, da je lepo.",
+      placeholder: "Ne predstavljaj si, da mora biti popolno. Samo resnično."
+    },
+    {
+      id: "q32",
+      chapter: "glas",
+      type: "long",
+      title: "Kaj o tebi se v vsakdanjem pogovoru najpogosteje izgubi?",
+      guidance: false,
+      placeholder: "Tisto, kar ostane neizrečeno …"
+    },
+    {
+      id: "q33",
+      chapter: "glas",
+      type: "long",
+      title: "Kaj bi rad, da ljudje razumejo o tebi, pa tega ne poveš?",
+      hint: "Ni pravil. Lahko je nedokončan stavek.",
+      placeholder: "Začni kjerkoli. Tudi sredi misli."
+    },
+    {
+      id: "q34",
+      chapter: "glas",
+      type: "long",
+      title: "Kako izgleda tvoj navaden dan, ko nihče ne gleda?",
+      hint: "Podrobnosti so dovolj. Ni treba, da je zanimivo.",
+      placeholder: "Jutro, telo, soba, zvok, navada …"
+    },
+    {
+      id: "q35",
+      chapter: "glas",
+      type: "long",
+      title: "Katera zgodba o tebi še ni bila povedana?",
+      guidance: false,
+      placeholder: "Mogoče je še nisi povedal niti sebi."
+    },
+    {
+      id: "q36",
+      chapter: "glas",
+      type: "long",
+      title: "Kaj bi si rad dovolil?",
+      guidance: false,
+      placeholder: "Brez obrazložitve. Samo dovoljenje."
+    },
+    {
+      id: "q37",
+      chapter: "glas",
+      type: "free",
+      title: "Tukaj ni vprašanja. Samo tvoj prostor.",
+      guidance: false,
+      placeholder: "Karkoli. Misel, seznam, pismo, ena beseda. Brez pravil."
+    },
+    {
+      id: "q38",
+      chapter: "glas",
+      type: "free",
+      title: "Karkoli še hočeš povedati. Brez strukture.",
+      guidance: false,
+      placeholder: "Zadnja stran je tvoja. Lahko ostane prazna."
     }
   ];
 
