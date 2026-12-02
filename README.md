@@ -6,7 +6,7 @@ Dve strani v enem statičnem projektu:
 - **Za podjetja:** https://sobraniex.github.io/levelup/podjetja.html
 - **TRIADA Portret:** https://sobraniex.github.io/levelup/portret.html
 
-The Human Index by Brina Šemrl, s.p. — ocena človeka in sistema za podjetja, osebnostni profili zaposlenih in svetovanje pri zaposlovanju. LEVELUP / TRIADA je storitev za posameznike.
+The Human Index by Brina Šemrl, s.p. — Brinin osebni pogled na ljudi v podjetju: terenski obiski, pogovori, profili za vodstvo in izbira ljudi. LEVELUP / TRIADA je storitev za posameznike.
 
 ## Nastavitve
 

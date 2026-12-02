@@ -58,6 +58,7 @@
   const form = $("#b2b-form");
   const success = $("#b2b-success");
   const successTitle = $("#b2b-success-title");
+  const successKicker = $("#b2b-success-kicker");
   const successText = $("#b2b-success-text");
   const mailtoLink = $("#b2b-mailto");
   const copyButton = $("#b2b-copy");
@@ -71,7 +72,7 @@
 
   function buildBody(data) {
     return [
-      "POVPRAŠEVANJE — THE HUMAN INDEX BY BRINA ŠEMRL",
+      "POVPRAŠEVANJE ZA BRINO",
       "",
       `Podjetje: ${data.get("company") || ""}`,
       `Ime in priimek: ${data.get("name") || ""}`,
@@ -83,7 +84,7 @@
       "KAJ SE TRENUTNO ZATIKA:",
       data.get("message") || "",
       "",
-      "— poslano prek The Human Index"
+      "— poslano Brini"
     ].join("\n");
   }
 
@@ -96,8 +97,11 @@
   }
 
   function prepareMailto(data) {
+    if (successKicker) {
+      successKicker.innerHTML = '<span aria-hidden="true">✳</span> Povpraševanje pripravljeno';
+    }
     const company = data.get("company") || "podjetje";
-    preparedSubject = `Povpraševanje — The Human Index — ${company}`;
+    preparedSubject = `Povpraševanje za Brino — ${company}`;
     preparedBody = buildBody(data);
     const href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(preparedSubject)}&body=${encodeURIComponent(preparedBody)}`;
 
@@ -114,9 +118,12 @@
   }
 
   function prepareSent() {
-    if (successTitle) successTitle.innerHTML = "Hvala. <em>Povpraševanje je poslano.</em>";
+    if (successKicker) {
+      successKicker.innerHTML = '<span aria-hidden="true">✳</span> Povpraševanje poslano';
+    }
+    if (successTitle) successTitle.innerHTML = "Hvala. <em>Povpraševanje je pri meni.</em>";
     if (successText) {
-      successText.textContent = "Prejeli smo ga. Brina se oglasi v 48 urah. Hvala za zaupanje.";
+      successText.textContent = "Prejela sem ga. Oglasim se v 48 urah. Hvala za zaupanje.";
     }
     if (mailtoLink) mailtoLink.hidden = true;
     if (copyButton) copyButton.hidden = true;
@@ -168,7 +175,7 @@
         }
         if (successText) {
           successText.textContent =
-            "Spletno pošiljanje ni uspelo. Pripravili smo e-pošto z vprašanjem — odprite jo in pritisnite »Pošlji«.";
+            "Spletno pošiljanje ni uspelo. Pripravila sem e-pošto s povpraševanjem — odprite jo in pritisnite »Pošlji«.";
         }
       }
       return;
@@ -190,10 +197,11 @@
       document.body.appendChild(area);
       area.select();
       try {
-        document.execCommand("copy");
+        const copied = document.execCommand("copy");
+        if (!copied) throw new Error("copy failed");
         if (copyStatus) copyStatus.textContent = "Kopirano. Prilepite v e-pošto in pošljite.";
       } catch (fallbackError) {
-        if (copyStatus) copyStatus.textContent = "Kopiranje ni uspelo; besedilo je v e-pošti.";
+        if (copyStatus) copyStatus.textContent = "Kopiranje ni uspelo. Odprite e-pošto ali besedilo prepišite ročno.";
       }
       area.remove();
     }
