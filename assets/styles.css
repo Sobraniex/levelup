@@ -454,6 +454,16 @@ h2 em {
   width: 100%;
 }
 
+.nav a.nav-b2b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav a.nav-b2b span {
+  color: var(--orange);
+  font-size: 10px;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -2719,6 +2729,21 @@ h2 em {
 
 .brand-footer .brand-mark {
   color: var(--lime);
+}
+
+.footer-parent {
+  margin: 0 0 14px !important;
+  color: var(--muted-dark) !important;
+  font-family: var(--mono) !important;
+  font-size: 8px !important;
+  font-style: normal !important;
+  letter-spacing: 0.03em;
+  line-height: 1.6 !important;
+}
+
+.footer-parent a {
+  color: var(--lime);
+  border-bottom: 1px solid currentColor;
 }
 
 .footer-brand p {
