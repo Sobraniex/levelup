@@ -203,6 +203,12 @@
     if (!form || !success) return;
     form.classList.remove("is-sent");
     success.hidden = true;
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit) {
+      submit.disabled = false;
+      submit.innerHTML =
+        'Pošlji povpraševanje <span class="arr" aria-hidden="true">↗</span>';
+    }
     if (copyStatus) copyStatus.textContent = "";
     $("#b2b-company")?.focus({ preventScroll: true });
   });
