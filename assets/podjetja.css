@@ -533,8 +533,10 @@
 .b2b-ticker-group {
   display: flex;
   align-items: center;
+  justify-content: space-around;
   gap: 30px;
-  padding-right: 30px;
+  min-width: 100vw;
+  padding-right: 0;
 }
 
 .b2b-ticker-group span {
@@ -2056,18 +2058,6 @@
   color: var(--b2b-muted-light);
   font-size: 15px;
   line-height: 1.7;
-}
-
-.b2b-story-influences {
-  margin-top: 24px;
-  padding-top: 16px;
-  border-top: 1px solid var(--b2b-line-dark);
-  color: var(--b2b-blush);
-  font-family: var(--b2b-mono);
-  font-size: 8px;
-  letter-spacing: 0.06em;
-  line-height: 1.7;
-  text-transform: uppercase;
 }
 
 .b2b-story-art {
